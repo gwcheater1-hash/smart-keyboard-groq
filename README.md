@@ -17,14 +17,14 @@ Tanpa Compose, tanpa Room, tanpa Hilt. Ditujukan untuk pemakaian internal
 
 Buka halaman Releases repo ini:
 
-    https://github.com/<USER>/<REPO>/releases
+    https://github.com/gwcheater1-hash/smart-keyboard-groq/releases
 
 Pilih rilis terbaru → download `smart-keyboard-groq.apk` → buka file APK
 di HP → izinkan "Install dari sumber tidak dikenal" untuk browser → install.
 
 Link langsung rilis terbaru:
 
-    https://github.com/<USER>/<REPO>/releases/latest/download/smart-keyboard-groq.apk
+    https://github.com/gwcheater1-hash/smart-keyboard-groq/releases/latest/download/smart-keyboard-groq.apk
 
 ## Aktivasi keyboard
 

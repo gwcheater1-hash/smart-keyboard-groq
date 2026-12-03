@@ -55,9 +55,7 @@ class GroqRepository(private val securePrefs: SecurePrefs) {
             if (attempt > 0) withContext(Dispatchers.Main) { onReset() }
             try {
                 val request = ChatRequest(securePrefs.model, messages, stream = true)
-                val response = service.streamChat(GroqApiClient.authorization(key), request)
-                val body = response.body()
-                    ?: return@withContext Result.failure<String>(ApiException(ERR_EMPTY))
+                val body = service.streamChat(GroqApiClient.authorization(key), request)
 
                 val full = StringBuilder()
                 body.source().use { source ->
