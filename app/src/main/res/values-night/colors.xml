@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#121214</color>
+    <color name="surface">#1E1E20</color>
+    <color name="surface_alt">#2A2A2E</color>
+    <color name="text_primary">#F2F2F4</color>
+    <color name="text_secondary">#9A9AA0</color>
+    <color name="divider">#2A2A2E</color>
+    <color name="key_bg">#2C2C30</color>
+    <color name="key_text">#F2F2F4</color>
+    <color name="key_pressed">#414A5C</color>
+    <color name="toolbar_bg">#1E1E20</color>
+    <color name="sheet_bg">#121214</color>
+</resources>

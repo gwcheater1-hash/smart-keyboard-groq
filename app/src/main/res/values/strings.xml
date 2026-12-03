@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Keyboard Groq</string>
+    <string name="ime_label">Smart Keyboard (Groq)</string>
+
+    <string name="main_title">Smart Keyboard Groq</string>
+    <string name="main_subtitle">Keyboard Android dengan bantuan AI Groq</string>
+    <string name="status_enabled">Status: keyboard sudah aktif</string>
+    <string name="status_disabled">Status: keyboard belum aktif</string>
+    <string name="btn_enable">Aktifkan Keyboard</string>
+    <string name="btn_open_settings">Pengaturan</string>
+    <string name="main_howto_title">Cara pakai</string>
+    <string name="main_howto">1. Tekan Aktifkan Keyboard, lalu nyalakan Smart Keyboard Groq.
+2. Buka Pengaturan, isi API key Groq, lalu Simpan.
+3. Di kolom teks, pilih keyboard ini lewat input picker.
+4. Tekan tombol AI atau Clipboard di toolbar keyboard.</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_api_key_label">Groq API Key</string>
+    <string name="settings_api_key_hint">gsk_...</string>
+    <string name="settings_toggle_key">Tampilkan atau sembunyikan API key</string>
+    <string name="settings_test">Test Connection</string>
+    <string name="settings_model_label">Model Groq</string>
+    <string name="settings_toggle_ai">Aktifkan fitur AI</string>
+    <string name="settings_toggle_clipboard">Simpan riwayat clipboard</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_ime">Buka Settings Input Method</string>
+    <string name="settings_about">Tentang</string>
+    <string name="version_format">Versi %1$s</string>
+    <string name="settings_saved">Pengaturan tersimpan</string>
+    <string name="test_ok">Koneksi Groq berhasil</string>
+
+    <string name="ai_title">AI Groq</string>
+    <string name="ai_fix">Perbaiki Teks</string>
+    <string name="ai_translate">Terjemahkan</string>
+    <string name="ai_summarize">Ringkas</string>
+    <string name="ai_rewrite">Tulis Ulang</string>
+    <string name="ai_ask">Tanya AI</string>
+    <string name="ai_language_label">Bahasa tujuan</string>
+    <string name="ai_style_label">Gaya tulisan</string>
+    <string name="ai_prompt_hint">Tulis pertanyaan untuk AI di sini</string>
+    <string name="ai_result_label">Hasil</string>
+    <string name="ai_insert">Ganti Input</string>
+    <string name="ai_copy">Copy</string>
+    <string name="ai_cancel">Batal</string>
+    <string name="ai_no_key">Atur API key di Settings</string>
+    <string name="ai_empty_input">Tidak ada teks untuk diproses</string>
+    <string name="ai_no_result">Belum ada hasil AI</string>
+    <string name="ai_copied">Hasil AI disalin ke clipboard</string>
+    <string name="ai_disabled">Fitur AI dinonaktifkan di Settings</string>
+
+    <string name="prompt_fix">Perbaiki ejaan dan tata bahasa teks berikut. Kembalikan hanya teks yang sudah diperbaiki.</string>
+    <string name="prompt_translate">Terjemahkan teks berikut ke bahasa %1$s. Kembalikan hanya hasil terjemahan.</string>
+    <string name="prompt_summarize">Ringkas teks berikut menjadi 2 sampai 3 kalimat. Kembalikan hanya ringkasan.</string>
+    <string name="prompt_rewrite">Tulis ulang teks berikut dengan gaya %1$s. Kembalikan hanya teks hasil tulis ulang.</string>
+    <string name="prompt_ask">Jawab pertanyaan berikut dengan singkat dan jelas.</string>
+
+    <string name="error_no_key">API key belum diisi</string>
+    <string name="error_key_invalid">API key tidak valid</string>
+    <string name="error_rate_limit">Terlalu banyak permintaan, coba lagi nanti</string>
+    <string name="error_network">Koneksi internet gagal</string>
+    <string name="error_http">Permintaan gagal dari server Groq</string>
+    <string name="error_empty">Tidak ada jawaban dari Groq</string>
+    <string name="error_unknown">Terjadi kesalahan, coba lagi</string>
+
+    <string name="clipboard_title">Clipboard</string>
+    <string name="clipboard_current">Clipboard sistem saat ini</string>
+    <string name="clipboard_empty_current">(clipboard kosong)</string>
+    <string name="clipboard_paste">Tempel</string>
+    <string name="clipboard_copy">Copy</string>
+    <string name="clipboard_delete">Hapus</string>
+    <string name="clipboard_clear_all">Bersihkan Semua</string>
+    <string name="clipboard_empty">Belum ada riwayat clipboard</string>
+    <string name="clipboard_cleared">Riwayat clipboard dibersihkan</string>
+    <string name="clipboard_copied">Teks disalin ke clipboard</string>
+    <string name="clipboard_current_cleared">Clipboard sistem dikosongkan</string>
+    <string name="clipboard_nonempty_hint">Clipboard sistem kosong</string>
+    <string name="clipboard_disabled">Riwayat clipboard dinonaktifkan di Settings</string>
+
+    <string name="key_shift">Shift</string>
+    <string name="key_delete">Hapus</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_space">Spasi</string>
+    <string name="key_numbers">123</string>
+    <string name="key_symbols">Simbol</string>
+    <string name="key_letters">ABC</string>
+    <string name="key_comma">,</string>
+    <string name="key_period">.</string>
+    <string name="preview_letters">Huruf</string>
+    <string name="preview_shift_on">Huruf kapital</string>
+    <string name="preview_numbers">Angka</string>
+    <string name="preview_symbols">Simbol</string>
+
+    <string-array name="qwerty_row1">
+        <item>q</item><item>w</item><item>e</item><item>r</item><item>t</item><item>y</item><item>u</item><item>i</item><item>o</item><item>p</item>
+    </string-array>
+    <string-array name="qwerty_row2">
+        <item>a</item><item>s</item><item>d</item><item>f</item><item>g</item><item>h</item><item>j</item><item>k</item><item>l</item>
+    </string-array>
+    <string-array name="qwerty_row3">
+        <item>z</item><item>x</item><item>c</item><item>v</item><item>b</item><item>n</item><item>m</item>
+    </string-array>
+    <string-array name="number_row1">
+        <item>1</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item><item>8</item><item>9</item><item>0</item>
+    </string-array>
+    <string-array name="number_row2">
+        <item>-</item><item>/</item><item>:</item><item>;</item><item>(</item><item>)</item><item>?</item>
+    </string-array>
+    <string-array name="number_row3">
+        <item>!</item><item>@</item><item>#</item><item>$</item><item>&#37;</item><item>&amp;</item>
+    </string-array>
+    <string-array name="symbol_row1">
+        <item>[</item><item>]</item><item>{</item><item>}</item><item>(</item><item>)</item><item>=</item><item>+</item><item>*</item><item>/</item>
+    </string-array>
+    <string-array name="symbol_row2">
+        <item>@</item><item>#</item><item>$</item><item>&#37;</item><item>^</item><item>!</item><item>?</item><item>~</item>
+    </string-array>
+    <string-array name="symbol_row3">
+        <item>-</item><item>_</item><item>:</item><item>;</item><item>&lt;</item><item>&gt;</item><item>|</item>
+    </string-array>
+    <string-array name="translate_languages">
+        <item>Indonesia</item><item>Inggris</item><item>Arab</item><item>China</item><item>Jepang</item><item>Korea</item><item>Prancis</item><item>Jerman</item><item>Spanyol</item><item>Hindi</item>
+    </string-array>
+    <string-array name="rewrite_styles">
+        <item>formal</item><item>santai</item><item>profesional</item>
+    </string-array>
+    <string-array name="groq_models">
+        <item>llama-3.3-70b-versatile</item><item>llama-3.1-8b-instant</item><item>mixtral-8x7b-32768</item><item>gemma2-9b-it</item>
+    </string-array>
+</resources>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sheetAi"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sheet_bg"
+    android:elevation="6dp"
+    android:orientation="vertical"
+    android:padding="@dimen/sheet_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/ai_title"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnCloseAi"
+            android:layout_width="@dimen/control_height"
+            android:layout_height="@dimen/control_height"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ai_cancel"
+            android:src="@drawable/ic_settings" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnAiFix"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:backgroundTint="@color/surface_alt"
+                android:text="@string/ai_fix"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnAiTranslate"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:backgroundTint="@color/surface_alt"
+                android:text="@string/ai_translate"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnAiSummarize"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:backgroundTint="@color/surface_alt"
+                android:text="@string/ai_summarize"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnAiRewrite"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:backgroundTint="@color/surface_alt"
+                android:text="@string/ai_rewrite"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/ai_language_label"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spinnerLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/control_height" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/ai_style_label"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spinnerStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/control_height" />
+
+            <Button
+                android:id="@+id/btnAiAsk"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/surface_alt"
+                android:text="@string/ai_ask"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary" />
+
+            <EditText
+                android:id="@+id/editPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:gravity="top"
+                android:hint="@string/ai_prompt_hint"
+                android:minLines="2"
+                android:padding="12dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/ai_result_label"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:minHeight="88dp"
+                android:padding="12dp"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="8dp">
+
+        <ProgressBar
+            android:id="@+id/progressAi"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnCancelAi"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/control_height"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_alt"
+            android:text="@string/ai_cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary" />
+
+        <Button
+            android:id="@+id/btnCopyAi"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/control_height"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_alt"
+            android:text="@string/ai_copy"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary" />
+
+        <Button
+            android:id="@+id/btnInsertAi"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/control_height"
+            android:layout_weight="1"
+            android:text="@string/ai_insert"
+            android:textAllCaps="false"
+            android:textColor="@color/on_accent" />
+
+    </LinearLayout>
+
+</LinearLayout>
