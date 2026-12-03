@@ -30,15 +30,50 @@ Target: 2-5 internal users. Source: `$HOME/smart_keyboard_groq`.
 - All user-facing strings in `res/values/strings.xml`.
 - Deployment path: GitHub Actions → GitHub Releases (OPSI 5 from user spec).
 
-## Current state (2026-11-28)
+## Current state (2026-12-03)
 
-Project source written but NOT a git repo and no GitHub token on device.
-User explicitly wants the APK built directly here — no Android Studio step for them.
-Build path now: local Gradle on Termux if wrapper/JDK/SDK work; otherwise cloud
-build only after user supplies a token. Never ask the user to compile manually.
+BUILT + RELEASED. Public repo: github.com/gwcheater1-hash/smart-keyboard-groq.
+GitHub Actions build 3 green; APK asset `smart-keyboard-groq.apk` on release
+`apk-3`. User installs APK, enables IME, pastes own Groq key in Settings.
+
+### Crash on launch (fix attempt shipped 2026-12-03)
+
+- Installed package `com.smartkeyboard.groq` died immediately after launch.
+- `am start -W -S -n com.smartkeyboard.groq/.MainActivity` prints "Starting",
+  then `pidof` is empty. DEX classes, Material3 theme chain and resources all
+  verified present; no native libs; app is a debug build (`debuggable=true`).
+- No stack trace: user build, Termux lacks DUMP/root; `logcat -b crash` empty,
+  `dumpsys activity exit-info` denied. Crash logger added in build 4.
+- Build 4 (commit 90ab1bd, v1.1) hardens startup:
+  - `MainActivity` + `SettingsActivity` now extend `android.app.Activity`
+    (removes AppCompat delegate from the launcher path).
+  - `androidx.startup.InitializationProvider` removed via `tools:node="remove"`
+    (no EmojiCompat / ProfileInstaller / ProcessLifecycle startup).
+  - `CrashApp` installs an uncaught handler in `attachBaseContext`; writes
+    `Download/smartkeyboard-crash.txt` via MediaStore plus app-private files.
+  - SecurePrefs catches `Throwable`, safe getters/setters; clipboard listener
+    and IME view creation guarded; IME returns a fallback TextView on failure.
+  - AndroidX deps bumped (appcompat 1.7.0, core 1.13.1, lifecycle 2.8.7,
+    material 1.12.0); versionCode 2 / versionName 1.1.
+- APK: https://github.com/gwcheater1-hash/smart-keyboard-groq/releases/download/apk-4/smart-keyboard-groq.apk
+- If still crashing: read `Download/smartkeyboard-crash.txt` and patch root cause.
+- Device: Android 16, model V2332, Wi-Fi 192.168.43.54. Wireless debugging unusable;
+  `am`/`cmd` launch from Termux also blocked by background-activity restrictions.
+- Termux env repair: stale `$PREFIX/lib/libc++_shared.so` (9.2MB) replaced from
+  `libc++_30_aarch64.deb` (1.42MB, backup `.bak-old`); adb 1.0.41 + apt 2.8.4 work.
+
+## Decisions (2026-12-03)
+
+- Token now saved in ~/.git-credentials (never commit).
+- CI fix: do NOT use android-actions/setup-android@v3 — it runs `sdkmanager tools`
+  which is removed from the repo and fails. Use the runner's preinstalled SDK:
+  locate sdkmanager, accept licenses, install platforms;android-34 + build-tools.
+- Retrofit suspend fun returning ResponseBody: no `.body()` — it returns the body directly.
+- Removed Termux `android.aapt2FromMavenOverride` from gradle.properties (broke CI).
+- Added 1x network retry on test/stream (onReset clears partial text), 30s timeouts,
+  clipboard current Copy/Hapus + tap-row-to-paste.
 
 ## Decisions (2026-11-28)
 
 - User insists: "langsung buat apk jangan yang harus dibuat user di Android Studio".
 - Keep XML/Kotlin/Groq/clipboard spec unchanged; deliver installable APK file.
-- GitHub credentials absent (`~/.git-credentials` missing) — do not assume a token.

@@ -8,8 +8,12 @@ Plan source: user spec in conversation (fixed file tree, tech stack, features). 
 - [x] 4. Write all XML layouts/resources (all strings in strings.xml)
 - [x] 5. Static verification: 22 XML files parse, 0 missing resource refs, 42/42 required files present
 - [x] 6. Push repo to GitHub (token saved in ~/.git-credentials)
-- [ ] 7. Watch GitHub Actions build to green, fix errors if any
-- [ ] 8. Publish GitHub Release + give public APK download link
+- [x] 7. Watch GitHub Actions build to green (fixed: setup-android v3 'tools' failure -> sdkmanager; streamChat ResponseBody .body())
+- [x] 8. Publish GitHub Release + give public APK download link
+- [x] 9. Diagnose launch crash without adb (no root/DUMP): DEX classes verified, theme chain valid, no native libs
+- [x] 10. Harden startup: plain Activity launcher, disable androidx.startup initializers, safe prefs/clipboard, crash logger
+- [x] 11. Bump AndroidX libs + versionCode 2 / versionName 1.1, push, watch build 4 green
+- [x] 12. Publish APK build 4 release link
 
 Key decisions:
 - Deployment path: OPSI 5 (GitHub Actions -> GitHub Releases) — public repo, debug APK, no signing keystore needed for install.
@@ -22,4 +26,6 @@ Key decisions:
   network retry (test/stream), clipboard current Copy/Hapus + tap-row-to-paste,
   AI button checks key and routes to Settings, timeouts 30s.
 
-NOW: step 7 — GitHub Actions run 47045894266 in progress; watch to green then deliver release APK link.
+NOW: build 4 green (commit 90ab1bd). APK v1.1 at
+https://github.com/gwcheater1-hash/smart-keyboard-groq/releases/download/apk-4/smart-keyboard-groq.apk
+If it still crashes, crash handler writes `Download/smartkeyboard-crash.txt`; read it and patch root cause.
