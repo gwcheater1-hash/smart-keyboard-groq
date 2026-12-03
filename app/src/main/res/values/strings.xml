@@ -7,6 +7,7 @@
     <string name="main_subtitle">Keyboard Android dengan bantuan AI Groq</string>
     <string name="status_enabled">Status: keyboard sudah aktif</string>
     <string name="status_disabled">Status: keyboard belum aktif</string>
+    <string name="keyboard_error">Keyboard gagal dimuat: %1$s</string>
     <string name="btn_enable">Aktifkan Keyboard</string>
     <string name="btn_open_settings">Pengaturan</string>
     <string name="main_howto_title">Cara pakai</string>

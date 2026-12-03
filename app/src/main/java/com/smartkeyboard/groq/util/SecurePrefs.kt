@@ -18,17 +18,26 @@ class SecurePrefs(context: Context) {
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
-    } catch (e: Exception) {
+    } catch (t: Throwable) {
+        // Keystore / Tink can fail on some ROMs. A plain prefs fallback keeps
+        // the keyboard usable instead of killing the process.
         context.getSharedPreferences(FALLBACK_FILE, Context.MODE_PRIVATE)
     }
 
     var apiKey: String
-        get() = prefs.getString(KEY_API_KEY, "").orEmpty()
-        set(value) = prefs.edit().putString(KEY_API_KEY, value).apply()
+        get() = safeGetString(KEY_API_KEY, "")
+        set(value) = safePutString(KEY_API_KEY, value)
 
     var model: String
-        get() = prefs.getString(KEY_MODEL, DEFAULT_MODEL).orEmpty()
-        set(value) = prefs.edit().putString(KEY_MODEL, value).apply()
+        get() = safeGetString(KEY_MODEL, DEFAULT_MODEL)
+        set(value) = safePutString(KEY_MODEL, value)
+
+    private fun safeGetString(key: String, fallback: String): String =
+        runCatching { prefs.getString(key, fallback) }.getOrNull().orEmpty()
+
+    private fun safePutString(key: String, value: String) {
+        runCatching { prefs.edit().putString(key, value).apply() }
+    }
 
     companion object {
         private const val FILE_NAME = "groq_secure_prefs"
@@ -45,16 +54,22 @@ class AppPrefs(context: Context) {
         context.applicationContext.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
 
     var aiEnabled: Boolean
-        get() = prefs.getBoolean(KEY_AI_ENABLED, true)
-        set(value) = prefs.edit().putBoolean(KEY_AI_ENABLED, value).apply()
+        get() = runCatching { prefs.getBoolean(KEY_AI_ENABLED, true) }.getOrDefault(true)
+        set(value) {
+            runCatching { prefs.edit().putBoolean(KEY_AI_ENABLED, value).apply() }
+        }
 
     var clipboardHistoryEnabled: Boolean
-        get() = prefs.getBoolean(KEY_CLIPBOARD_ENABLED, true)
-        set(value) = prefs.edit().putBoolean(KEY_CLIPBOARD_ENABLED, value).apply()
+        get() = runCatching { prefs.getBoolean(KEY_CLIPBOARD_ENABLED, true) }.getOrDefault(true)
+        set(value) {
+            runCatching { prefs.edit().putBoolean(KEY_CLIPBOARD_ENABLED, value).apply() }
+        }
 
     var clipboardJson: String
-        get() = prefs.getString(KEY_CLIPBOARD_JSON, "[]").orEmpty()
-        set(value) = prefs.edit().putString(KEY_CLIPBOARD_JSON, value).apply()
+        get() = runCatching { prefs.getString(KEY_CLIPBOARD_JSON, "[]") }.getOrNull().orEmpty()
+        set(value) {
+            runCatching { prefs.edit().putString(KEY_CLIPBOARD_JSON, value).apply() }
+        }
 
     companion object {
         private const val KEY_AI_ENABLED = "ai_enabled"

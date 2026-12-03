@@ -19,7 +19,7 @@ class ClipboardRepository(context: Context) {
 
     fun getHistory(): MutableList<String> = try {
         gson.fromJson<MutableList<String>>(prefs.clipboardJson, listType) ?: mutableListOf()
-    } catch (e: Exception) {
+    } catch (t: Throwable) {
         mutableListOf()
     }
 
@@ -30,7 +30,7 @@ class ClipboardRepository(context: Context) {
         } else {
             null
         }
-    } catch (e: Exception) {
+    } catch (t: Throwable) {
         null
     }
 
@@ -44,7 +44,9 @@ class ClipboardRepository(context: Context) {
     }
 
     fun copyToSystem(text: String) {
-        manager.setPrimaryClip(ClipData.newPlainText(CLIP_LABEL, text))
+        runCatching {
+            manager.setPrimaryClip(ClipData.newPlainText(CLIP_LABEL, text))
+        }
         save(text)
     }
 
@@ -65,16 +67,18 @@ class ClipboardRepository(context: Context) {
             } else {
                 manager.setPrimaryClip(ClipData.newPlainText("", ""))
             }
-        } catch (e: Exception) {
+        } catch (t: Throwable) {
             // ignore
         }
     }
 
     fun startListening(onChange: (String?) -> Unit) {
         if (changeListener != null) return
-        changeListener = ClipboardManager.OnPrimaryClipChangedListener {
+        val listener = ClipboardManager.OnPrimaryClipChangedListener {
             onChange(currentClip())
-        }.also { manager.addPrimaryClipChangedListener(it) }
+        }
+        changeListener = listener
+        runCatching { manager.addPrimaryClipChangedListener(listener) }
     }
 
     companion object {

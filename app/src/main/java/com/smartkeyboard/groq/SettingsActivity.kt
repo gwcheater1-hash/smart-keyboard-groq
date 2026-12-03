@@ -1,5 +1,6 @@
 package com.smartkeyboard.groq
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -11,7 +12,6 @@ import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import com.smartkeyboard.groq.ai.GroqRepository
 import com.smartkeyboard.groq.ai.errorResId
@@ -22,7 +22,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
-class SettingsActivity : AppCompatActivity(), CoroutineScope by MainScope() {
+class SettingsActivity : Activity(), CoroutineScope by MainScope() {
 
     private lateinit var securePrefs: SecurePrefs
     private lateinit var appPrefs: AppPrefs
@@ -37,7 +37,6 @@ class SettingsActivity : AppCompatActivity(), CoroutineScope by MainScope() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         securePrefs = SecurePrefs(this)
         appPrefs = AppPrefs(this)
@@ -117,11 +116,6 @@ class SettingsActivity : AppCompatActivity(), CoroutineScope by MainScope() {
 
     private fun toast(resId: Int) {
         Toast.makeText(this, resId, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
     }
 
     override fun onDestroy() {

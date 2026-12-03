@@ -6,7 +6,9 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.ExtractedTextRequest
+import android.widget.TextView
 import android.widget.Toast
+import com.smartkeyboard.groq.CrashLogger
 import com.smartkeyboard.groq.R
 import com.smartkeyboard.groq.SettingsActivity
 import com.smartkeyboard.groq.clipboard.ClipboardRepository
@@ -17,36 +19,43 @@ import com.smartkeyboard.groq.util.SecurePrefs
 
 class SmartKeyboardService : InputMethodService(), KeyboardView.Listener {
 
-    private lateinit var appPrefs: AppPrefs
-    private lateinit var securePrefs: SecurePrefs
-    private lateinit var clipboard: ClipboardRepository
+    private val appPrefs by lazy { AppPrefs(applicationContext) }
+    private val securePrefs by lazy { SecurePrefs(applicationContext) }
+    private val clipboard by lazy { ClipboardRepository(applicationContext) }
     private var keyboardView: KeyboardView? = null
     private var aiSheet: AiBottomSheet? = null
     private var clipboardSheet: ClipboardBottomSheet? = null
 
     override fun onCreate() {
         super.onCreate()
-        appPrefs = AppPrefs(applicationContext)
-        securePrefs = SecurePrefs(applicationContext)
-        clipboard = ClipboardRepository(applicationContext)
-        clipboard.startListening { text -> clipboard.save(text) }
+        runCatching {
+            clipboard.startListening { text -> clipboard.save(text) }
+        }
     }
 
     override fun onCreateInputView(): View {
-        val view = KeyboardView(this)
-        val height = (resources.displayMetrics.heightPixels * 0.45).toInt()
-        view.layoutParams = ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            height
-        )
-        view.listener = this
+        return try {
+            val view = KeyboardView(this)
+            val height = (resources.displayMetrics.heightPixels * 0.45).toInt()
+            view.layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                height
+            )
+            view.listener = this
 
-        aiSheet = AiBottomSheet(view.aiSheetView, this) { text -> commit(text) }
-        clipboardSheet = ClipboardBottomSheet(view.clipboardSheetView, this, clipboard) { text ->
-            commit(text)
+            aiSheet = AiBottomSheet(view.aiSheetView, this) { text -> commit(text) }
+            clipboardSheet = ClipboardBottomSheet(view.clipboardSheetView, this, clipboard) { text ->
+                commit(text)
+            }
+            keyboardView = view
+            view
+        } catch (t: Throwable) {
+            CrashLogger.write(this, Thread.currentThread(), t)
+            TextView(this).apply {
+                setPadding(24, 24, 24, 24)
+                text = getString(R.string.keyboard_error, t.message ?: t.javaClass.simpleName)
+            }
         }
-        keyboardView = view
-        return view
     }
 
     override fun onText(text: String) {
